@@ -1,8 +1,10 @@
-# See https://help.github.com/articles/ignoring-files/ for more about ignoring files.
+# ─────────────────────────────────────────────────────────────────────────────
+# Next.js Frontend — .gitignore
+# ─────────────────────────────────────────────────────────────────────────────
 
-# dependencies
-/node_modules
-/.pnp
+# ── Dependencies ──────────────────────────────────────────────────────────────
+node_modules/
+.pnp
 .pnp.*
 .yarn/*
 !.yarn/patches
@@ -10,32 +12,60 @@
 !.yarn/releases
 !.yarn/versions
 
-# testing
-/coverage
+# ── Environment Variables ─────────────────────────────────────────────────────
+# NEVER commit real credentials. Commit only *.example files as templates.
+.env
+.env.local
+.env.development
+.env.production
+.env.test
+# Allow example/template files — collaborators need these to set up locally
+!.env.example
+!.env.local.example
 
-# next.js
-/.next/
-/out/
+# ── Next.js Build Output ──────────────────────────────────────────────────────
+.next/
+out/
+build/
 
-# production
-/build
+# ── Next.js Cache ────────────────────────────────────────────────────────────
+.next/cache/
 
-# misc
-.DS_Store
-*.pem
+# ── TypeScript ───────────────────────────────────────────────────────────────
+*.tsbuildinfo
+next-env.d.ts
 
-# debug
+# ── Testing & Coverage ───────────────────────────────────────────────────────
+coverage/
+.nyc_output/
+
+# ── Logs ─────────────────────────────────────────────────────────────────────
+*.log
 npm-debug.log*
 yarn-debug.log*
 yarn-error.log*
-.pnpm-debug.log*
+pnpm-debug.log*
+lerna-debug.log*
+logs/
 
-# env files (can opt-in for committing if needed)
-.env*
+# ── OS & Editor Files ────────────────────────────────────────────────────────
+.DS_Store
+Thumbs.db
+Desktop.ini
+.idea/
+.vscode/
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.sw?
 
-# vercel
+# ── Certificates & Keys ──────────────────────────────────────────────────────
+*.pem
+*.key
+*.cert
+*.p12
+
+# ── Misc ─────────────────────────────────────────────────────────────────────
 .vercel
-
-# typescript
-*.tsbuildinfo
-next-env.d.ts
+.netlify/
